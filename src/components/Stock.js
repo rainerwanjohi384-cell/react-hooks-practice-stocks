@@ -1,15 +1,21 @@
 import React from "react";
 
-function Stock() {
+function Stock({ stock, handleClick }) {
   return (
-    <div>
-      <div className="card">
-        <div className="card-body">
-          <h5 className="card-title">{"Compant Name"}</h5>
-          <p className="card-text">{"Stock Price"}</p>
-        </div>
-      </div>
+    <div
+      onClick={() => handleClick(stock)}
+      style={{
+        border: "1px solid gray",
+        padding: "10px",
+        margin: "5px",
+        cursor: "pointer",
+      }}
+    >
+      <h3>{stock.ticker}</h3>
+      <p>Price: ${stock.price}</p>
+      <p>Type: {stock.type}</p>
     </div>
   );
 }
+
 export default Stock;
